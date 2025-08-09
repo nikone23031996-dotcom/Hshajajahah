@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOMO Center – Wholesale Prototype</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          borderRadius: { '2xl': '1rem' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://unpkg.com">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="icon" href="data:,">
+  <style>
+    .container { max-width: 1100px; }
+    .tab-active { border-bottom: 2px solid black; color: black; }
+    .backdrop { background: rgba(0,0,0,.3); }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl bg-black text-white grid place-items-center font-bold">MO</div>
+        <div>
+          <div class="text-xl font-semibold">MOMO Center</div>
+          <div class="text-xs text-gray-500 -mt-1">Wholesale • Tiered Pricing • Laos</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnCart" class="px-3 py-2 rounded-xl hover:bg-gray-100 flex items-center gap-2">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i> <span>ตะกร้า</span> (<span id="cartCount">0</span>)
+        </button>
+        <button class="px-3 py-2 rounded-xl bg-black text-white flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i> <span>สร้างออเดอร์</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container mx-auto px-4 py-6">
+    <!-- Tabs -->
+    <div id="tabs" class="grid grid-cols-5 text-sm mb-6">
+      <button data-tab="products" class="py-3 text-center tab-active flex items-center gap-2 justify-center">
+        <i data-lucide="package" class="w-4 h-4"></i>สินค้า
+      </button>
+      <button data-tab="orders" class="py-3 text-center text-gray-500 flex items-center gap-2 justify-center">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>ออเดอร์
+      </button>
+      <button data-tab="customers" class="py-3 text-center text-gray-500 flex items-center gap-2 justify-center">
+        <i data-lucide="users" class="w-4 h-4"></i>ลูกค้า
+      </button>
+      <button data-tab="pricing" class="py-3 text-center text-gray-500 flex items-center gap-2 justify-center">
+        <i data-lucide="percent" class="w-4 h-4"></i>ชั้นราคา
+      </button>
+      <button data-tab="settings" class="py-3 text-center text-gray-500 flex items-center gap-2 justify-center">
+        <i data-lucide="settings" class="w-4 h-4"></i>ตั้งค่า
+      </button>
+    </div>
+
+    <!-- Products -->
+    <section id="view-products" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"></i>
+          <input id="search" placeholder="ค้นหาชื่อสินค้า / SKU" class="pl-9 w-full border rounded-xl h-10 px-3">
+        </div>
+        <button class="px-3 py-2 rounded-xl bg-gray-100 flex items-center gap-2"><i data-lucide="store" class="w-4 h-4"></i>เพิ่มสินค้า</button>
+      </div>
+
+      <div id="productGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Orders -->
+    <section id="view-orders" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border">
+        <div class="p-4 border-b">
+          <div class="text-lg font-semibold">ออเดอร์ล่าสุด</div>
+          <div class="text-sm text-gray-500">ตัวอย่างข้อมูล (ยังไม่เชื่อมระบบจริง)</div>
+        </div>
+        <div class="p-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-left text-gray-500">
+              <tr>
+                <th class="py-2">เลขที่</th>
+                <th>ลูกค้า</th>
+                <th>ยอดรวม</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t">
+                <td class="py-2">ORD-250808-001</td>
+                <td>ร้านยาดี๊ดี – เวียงจันทน์</td>
+                <td>3,250,000 ₭</td>
+                <td><span class="px-2 py-1 rounded-lg bg-gray-100">กำลังแพ็คของ</span></td>
+              </tr>
+              <tr class="border-t">
+                <td class="py-2">ORD-250807-004</td>
+                <td>Mekong Mart – หลวงพระบาง</td>
+                <td>980,000 ₭</td>
+                <td><span class="px-2 py-1 rounded-lg bg-gray-200">สำเร็จ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customers -->
+    <section id="view-customers" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border">
+        <div class="p-4 border-b">
+          <div class="text-lg font-semibold">ลูกค้า / ตัวแทน</div>
+          <div class="text-sm text-gray-500">จัดการข้อมูลลูกค้าและระดับตัวแทน</div>
+        </div>
+        <div class="p-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-left text-gray-500">
+              <tr>
+                <th class="py-2">ชื่อ</th>
+                <th>เบอร์</th>
+                <th>ระดับ</th>
+                <th>ยอด 30 วัน</th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="view-pricing" class="hidden">
+      <div class="grid lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl shadow-sm border">
+          <div class="p-4 border-b">
+            <div class="text-lg font-semibold">ชั้นราคา (Global)</div>
+            <div class="text-sm text-gray-500">เกณฑ์ขั้นต่ำเพื่อเข้าระดับส่วนลด</div>
+          </div>
+          <div class="p-4 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="text-left text-gray-500">
+                <tr>
+                  <th class="py-2">ระดับ</th>
+                  <th>ขั้นต่ำ (ชิ้น)</th>
+                  <th>คำอธิบาย</th>
+                </tr>
+              </thead>
+              <tbody id="tierRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border">
+          <div class="p-4 border-b">
+            <div class="text-lg font-semibold">นโยบายส่วนลด</div>
+            <div class="text-sm text-gray-500">ใช้ราคาตามช่วงจำนวนอัตโนมัติเมื่อสร้างออเดอร์</div>
+          </div>
+          <div class="p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-medium">อนุญาต COD (เก็บเงินปลายทาง)</div>
+                <div class="text-sm text-gray-500">เหมาะกับลูกค้าที่ทำออเดอร์บ่อย</div>
+              </div>
+              <label class="inline-flex items-center cursor-pointer">
+                <input id="codToggle" type="checkbox" class="sr-only peer" checked>
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-black transition-all relative">
+                  <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full peer-checked:left-6 transition-all"></div>
+                </div>
+              </label>
+            </div>
+            <div>
+              <div class="text-sm font-medium">เงื่อนไขเครดิตตัวแทน</div>
+              <div class="text-sm text-gray-500">ตัวอย่าง: Gold 7 วัน, Platinum 14 วัน (ตั้งค่าจริงภายหลัง)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border">
+        <div class="p-4 border-b">
+          <div class="text-lg font-semibold">ตั้งค่าร้าน</div>
+          <div class="text-sm text-gray-500">ข้อมูลพื้นฐาน • การชำระเงิน • เอกสาร</div>
+        </div>
+        <div class="p-4 grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm">ชื่อร้าน/บริษัท</label>
+            <input class="w-full border rounded-xl h-10 px-3" placeholder="เช่น MOMO Center Co., Ltd.">
+          </div>
+          <div>
+            <label class="text-sm">เบอร์ติดต่อ</label>
+            <input class="w-full border rounded-xl h-10 px-3" placeholder="เบอร์โทร">
+          </div>
+          <div class="md:col-span-2">
+            <label class="text-sm">นโยบาย & เงื่อนไข</label>
+            <input class="w-full border rounded-xl h-10 px-3" placeholder="ลิงก์เอกสาร / PDF (อัปโหลดภายหลัง)">
+          </div>
+          <div class="md:col-span-2">
+            <label class="inline-flex items-center gap-2 text-sm">
+              <input type="checkbox" checked> ยืนยันว่าเป็นผู้ค้าถูกกฎหมายและยอมรับเงื่อนไข
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-30 hidden" aria-hidden="true">
+    <div class="absolute inset-0 backdrop" onclick="toggleCart(false)"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl p-4 overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="text-lg font-semibold flex items-center gap-2">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>ตะกร้า
+        </div>
+        <button class="px-3 py-2 rounded-xl hover:bg-gray-100" onclick="toggleCart(false)">ปิด</button>
+      </div>
+      <div id="cartContent" class="space-y-3 text-sm text-gray-600">ยังไม่มีสินค้าในตะกร้า</div>
+    </div>
+  </div>
+
+  <footer class="container mx-auto px-4 py-10 text-center text-xs text-gray-500">
+    © <span id="year"></span> MOMO Center • Prototype v0.1 — ยังไม่เชื่อมต่อฐานข้อมูล / Facebook / Payment
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
+  </script>
+</body>
+</html>
